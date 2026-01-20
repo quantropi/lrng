@@ -24,5 +24,18 @@ case $1 in
             patch -p1 < "$p" || { echo "$p FAILED, fix manually"; break; }
         done
         ;;
-
+    verify)
+        echo "=== LRNG Status Check ==="
+        echo "Entropy available: $(cat /proc/sys/kernel/random/entropy_avail)"
+        echo "Pool size: $(cat /proc/sys/kernel/random/poolsize)"
+        echo ""
+        echo "Kernel parameters:"
+        grep -o "lrng_[a-z_]*" /proc/cmdline 2>/dev/null || echo "None"
+        echo ""
+        echo "Active modules:"
+        lsmod | grep -i lrng || echo "None (built-in)"
+        echo ""
+        echo "dmesg LRNG entries:"
+        dmesg | grep -i lrng | tail -5
+        ;;
 esac
