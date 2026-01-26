@@ -1,0 +1,1 @@
+extern struct lrng_es_cb lrng_es_myhw;

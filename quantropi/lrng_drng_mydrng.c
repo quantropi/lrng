@@ -43,12 +43,12 @@ static struct lrng_drng_cb my_drng_cb = {
     .drng_dealloc   = my_drng_dealloc,
     .drng_seed      = my_drng_seed,
     .drng_generate  = my_drng_generate,
-    .sec_strength   = 256,
 };
 
-// subsys_initcall(my_drng_init);
+
 // Register your DRNG during early init
 static int __init my_drng_init(void)
 {
     return lrng_set_drng_cb(&my_drng_cb);
 }
+subsys_initcall(my_drng_init);

@@ -42,15 +42,17 @@ static void myhash_final(struct lrng_hash *hash, u8 *outbuf)
 static struct lrng_hash_cb myhash_cb = {
     .name       = "myhash",
     .digestsize = 64,
-    .statesize  = 128,
+    .statesize  = sizeof(struct myhash_ctx),
     .init       = myhash_init,
     .update     = myhash_update,
     .final      = myhash_final,
+    .zero        = myhash_zero,
 };
 
-// late_initcall(myhash_register);
+
 // register hash with LRNG
 static int __init myhash_register(void)
 {
     return lrng_set_hash_cb(&myhash_cb);
 }
+late_initcall(myhash_register);
